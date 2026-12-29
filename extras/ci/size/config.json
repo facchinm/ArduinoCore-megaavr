@@ -1,0 +1,11 @@
+{
+  "root": "../../..",
+  "sketches": [
+    "extras/ci/size/sketches/*",
+    "libraries/*/examples/*"
+  ],
+  "boards": [
+    {"fqbn": "{vendor}:megaavr:uno2018:mode=off"},
+    {"fqbn": "{vendor}:megaavr:nona4809"}
+  ]
+}
