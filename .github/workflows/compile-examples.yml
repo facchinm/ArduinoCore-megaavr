@@ -72,7 +72,25 @@ jobs:
           - board:
               type: "UnoWiFiRev2"
             additional-sketch-paths: |
-              - ~/Arduino/libraries/WiFiNINA/examples
+              - ~/Arduino/libraries/WiFiNINA/examples/AP_SimpleWebServer
+              - ~/Arduino/libraries/WiFiNINA/examples/ConnectNoEncryption
+              - ~/Arduino/libraries/WiFiNINA/examples/ConnectWithWEP
+              - ~/Arduino/libraries/WiFiNINA/examples/ConnectWithWPA
+              - ~/Arduino/libraries/WiFiNINA/examples/ConnectWithWPA2Enterprise
+              - ~/Arduino/libraries/WiFiNINA/examples/Prefs2Struct
+              - ~/Arduino/libraries/WiFiNINA/examples/ScanNetworks
+              - ~/Arduino/libraries/WiFiNINA/examples/ScanNetworksAdvanced
+              - ~/Arduino/libraries/WiFiNINA/examples/SimpleWebServerWiFi
+              - ~/Arduino/libraries/WiFiNINA/examples/WiFiAdvancedChatServer
+              - ~/Arduino/libraries/WiFiNINA/examples/WiFiChatServer
+              - ~/Arduino/libraries/WiFiNINA/examples/WiFiPing
+              - ~/Arduino/libraries/WiFiNINA/examples/WiFiSSLClient
+              - ~/Arduino/libraries/WiFiNINA/examples/WiFiStorage
+              - ~/Arduino/libraries/WiFiNINA/examples/WiFiUdpNtpClient
+              - ~/Arduino/libraries/WiFiNINA/examples/WiFiUdpSendReceiveString
+              - ~/Arduino/libraries/WiFiNINA/examples/WiFiWebClient
+              - ~/Arduino/libraries/WiFiNINA/examples/WiFiWebClientRepeating
+              - ~/Arduino/libraries/WiFiNINA/examples/WiFiWebServer
               - ~/Arduino/libraries/ArduinoMqttClient/examples
               - ~/Arduino/libraries/Arduino_OAuth/examples/Tweeter
           # Nano Every
