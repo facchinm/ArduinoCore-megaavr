@@ -66,7 +66,7 @@ class SPISettingsMegaAVR : public arduino::SPISettings {
   // Default speed set to 4MHz, SPI mode set to MODE 0 and Bit order set to MSB first.
   SPISettingsMegaAVR() { init_AlwaysInline(4000000, MSBFIRST, SPI_MODE0); }
 
-  SPISettingsMegaAVR(SPISettings& x) { SPISettingsMegaAVR(x.getClockFreq(), x.getBitOrder(), x.getDataMode()); }
+  SPISettingsMegaAVR(const SPISettings& x) : SPISettingsMegaAVR(x.getClockFreq(), x.getBitOrder(), x.getDataMode()) { }
 
   private:
   void init_MightInline(uint32_t clock, BitOrder bitOrder, uint8_t dataMode) {
