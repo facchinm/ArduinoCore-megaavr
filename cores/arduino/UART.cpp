@@ -255,10 +255,13 @@ void UartClass::flush()
     if(CPUINT.STATUS & CPUINT_LVL0EX_bm) {
         //Elevate the priority level of the Data Register Empty Interrupt vector
         //and copy whatever vector number that might be in the register already.
-        _prev_lvl1_interrupt_vect = CPUINT.LVL1VEC;
-        CPUINT.LVL1VEC = _hwserial_dre_interrupt_vect_num;
+        //Already elevated by a previous call: LVL1VEC holds our own vector
+        if(!_hwserial_dre_interrupt_elevated) {
+            _prev_lvl1_interrupt_vect = CPUINT.LVL1VEC;
+            CPUINT.LVL1VEC = _hwserial_dre_interrupt_vect_num;
 
-        _hwserial_dre_interrupt_elevated = 1;
+            _hwserial_dre_interrupt_elevated = 1;
+        }
     }
 
     // Spin until the data-register-empty-interrupt is disabled and TX complete interrupt flag is raised
@@ -296,10 +299,13 @@ size_t UartClass::write(uint8_t c)
     if(CPUINT.STATUS & CPUINT_LVL0EX_bm) {
         //Elevate the priority level of the Data Register Empty Interrupt vector
         //and copy whatever vector number that might be in the register already.
-        _prev_lvl1_interrupt_vect = CPUINT.LVL1VEC;
-        CPUINT.LVL1VEC = _hwserial_dre_interrupt_vect_num;
+        //Already elevated by a previous call: LVL1VEC holds our own vector
+        if(!_hwserial_dre_interrupt_elevated) {
+            _prev_lvl1_interrupt_vect = CPUINT.LVL1VEC;
+            CPUINT.LVL1VEC = _hwserial_dre_interrupt_vect_num;
 
-        _hwserial_dre_interrupt_elevated = 1;
+            _hwserial_dre_interrupt_elevated = 1;
+        }
     }
 
     tx_buffer_index_t i = (_tx_buffer_head + 1) % SERIAL_TX_BUFFER_SIZE;
